@@ -6,6 +6,13 @@ class Envfront < Formula
   license "MIT"
   head "https://github.com/envfront/cli.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/envfront/homebrew-tap/releases/download/envfront-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5c09d95684a4f44fcb94d9ee9657b4c13acef691740e3cef6185dbd42de17b6b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "0b9e5edb4f687687414cc4ae4b585161daebe09ae6babd9107b6a1306da8344b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e19323ef05eadd6c4a294f5767ff6ac0a50d62229082d210263e9df6e76c91da"
+  end
+
   depends_on "go" => :build
 
   # Go modules are downloaded in `fetch` and checked against go.sum; the build and the test run offline.
