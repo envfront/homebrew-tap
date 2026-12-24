@@ -31,7 +31,7 @@ For maintainers. Nothing in `envfront/cli` can write to this repository; a new v
 
 1. Tag `vX.Y.Z` in `envfront/cli`.
 2. Open the pull request: `brew bump-formula-pr --no-fork --version=X.Y.Z envfront/tap/envfront`. The daily `brew bump` workflow can open it instead, but only once the organization lets GitHub Actions create pull requests (organization settings, Actions, General); a pull request it opens waits for a maintainer to approve its run.
-3. `brew test-bot` builds and tests the bottles on the pull request. A macOS job that is cancelled after 15 minutes without having started found no free runner at GitHub: re-run the failed job.
+3. `brew test-bot` builds and tests the bottles on the pull request. A macOS job that is cancelled after 15 minutes without having started found no free runner at GitHub; the `rerun` workflow runs it again by itself, up to attempt 10.
 4. Read the diff, then run the `brew pr-pull` workflow with the pull request number and the commit SHA you read. It uploads the bottles to a release of this repository, attests them and pushes the formula, with its `bottle do` block, to `main`.
 
 Do not merge the pull request yourself: the formula on its branch has no bottles yet.
